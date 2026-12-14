@@ -1,4 +1,4 @@
-# Reports .ps1 files that lack a UTF-8 BOM (Windows PowerShell 5.1 will misread them).
+﻿# Reports .ps1 files that lack a UTF-8 BOM (Windows PowerShell 5.1 will misread them).
 # Usage:  .\check-ps1-bom.ps1 -Path . -Fix
 
 param(
@@ -24,6 +24,7 @@ Get-ChildItem -Path $Path -Filter *.ps1 -Recurse -File | ForEach-Object {
 
 if ($bad.Count -eq 0) {
     Write-Host "OK: every .ps1 under '$Path' has a UTF-8 BOM."
+    exit 0
 } elseif (-not $Fix) {
     Write-Host ""
     Write-Host "$($bad.Count) file(s) need a BOM. Re-run with -Fix to convert in place."
